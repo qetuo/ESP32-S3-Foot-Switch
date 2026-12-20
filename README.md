@@ -1,7 +1,9 @@
-# ESP32-S3 Foot Switch
+# ESP32-S3 PTT Foot Switch
 
-This code is meant for a <a href="https://www.amazon.com/s?k=esp32+s3">Generic ESP32-S3 Super Mini</a> and a <a href="https://www.amazon.com/REDGOOSE-Momentary-Switch-250VAC-1NO1NC/dp/B0BVB7PV35/">cheap foot switch</a> at a total cost of around $10.</br>
-The foot switch can be soldered directly the board or onto a scrap piece of PCB using a 3.5mm jack and plug.
+Used on programs that allow use of a keybind to activate the PTT.<br>
+The code is meant for a <a href="https://www.amazon.com/s?k=esp32+s3">Generic ESP32-S3 Super Mini</a> and a <a href="https://www.amazon.com/REDGOOSE-Momentary-Switch-250VAC-1NO1NC/dp/B0BVB7PV35/">cheap foot switch</a> total cost of around $10.</br>
+The foot switch can be soldered directly ESP32 or can be soldered onto a scrap piece of PCB. Adding a 3.5mm jack, 3.5mm plug, and some kapton tape under the esp32, makes for easy removal and reuse of the foot switch.<br>
+Standard keyboards dont use F13 and I chose to use it as a keybind for the switch.
 
 <p align="center">
 <img alt="ESP32 on PCB" src="https://github.com/qetuo/ESP32-S3-Foot-Switch/blob/main/Photo/IMG_0826-30.jpg?raw=true">

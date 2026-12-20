@@ -42,3 +42,5 @@ Behaviour:
 - Pedal pressed  -> F13 key-down, onboard LED red
 - Pedal released -> F13 key-up,   onboard LED off 
 ```
+<br><br><br>
+Code was made with the help of AI

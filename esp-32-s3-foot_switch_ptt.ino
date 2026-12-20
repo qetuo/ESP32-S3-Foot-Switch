@@ -67,6 +67,8 @@ void setup() {
 
   USB.manufacturerName("DIY");
   USB.productName("Foot Switch PTT");
+  USB.serialNumber("FOOTPTT001");  // Unique serial so Windows re-reads the name
+                                   // instead of reusing a cached ESP32 entry
 
   Keyboard.begin();
   USB.begin();
@@ -104,5 +106,7 @@ void loop() {
     }
   }
 
+  delay(1);
+}
   delay(1);
 }

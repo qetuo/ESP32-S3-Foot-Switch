@@ -3,6 +3,9 @@
 This code is meant for a <a href="https://www.amazon.com/s?k=esp32+s3">Generic ESP32-S3 Super Mini</a> and a <a href="https://www.amazon.com/REDGOOSE-Momentary-Switch-250VAC-1NO1NC/dp/B0BVB7PV35/">cheap foot switch</a> at a total cost of around $10.</br>
 The foot switch can be soldered directly the board or onto a scrap piece of PCB using a 3.5mm jack and plug.
 
+<p align="center">
+<img alt="ESP32 on PCB" src="https://github.com/qetuo/ESP32-S3-Foot-Switch/blob/main/Photo/IMG_0826-30.jpg?raw=true">
+</p>
 
 Full sketch provided in `foot_switch_ptt.ino`, with:
 - GPIO4 pedal input with internal pull-up

@@ -32,11 +32,11 @@ Since standard keyboards rarely feature an F13 key, it was selected as the dedic
 **Test steps:**
 1. Set the Arduino IDE options at the top of the sketch, then upload.
 2. Windows should see a new device called **Foot Switch PTT**.
-3. Jump pad '4' to 'GND': LED 'red' while touching, 'off' when removed. Serial Monitor at 115200 prints pressed/released.
-4. Wire the pedal (tip -> 4, sleeve -> GND), open 'f13-pedal-tester.html', and step on the pedal to see if F13 is keybind.
+3. Jump pad `4` to `GND`: LED `red` while touching, `off` when removed. Serial Monitor at 115200 prints pressed/released.
+4. Wire the pedal (tip -> 4, sleeve -> GND), open `f13-pedal-tester.html`, and step on the pedal to see if F13 is keybind.
 
 If the LED is red when the pedal is released and off when pressed, You may have your wiring backwards.
-I highly recommend you use 'f13-pedal-test.html' its a local webpage that allows you to test the keybind without having to open a the intended program and possibly cause a problem. 
+I highly recommend you use `f13-pedal-test.html` its a local webpage that allows you to test the keybind without having to open a the intended program and possibly cause a problem. 
 
 **Wiring:**
 ```

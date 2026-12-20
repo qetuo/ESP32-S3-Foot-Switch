@@ -7,7 +7,7 @@ The foot switch can be soldered directly the board or onto a scrap piece of PCB 
 <img alt="ESP32 on PCB" src="https://github.com/qetuo/ESP32-S3-Foot-Switch/blob/main/Photo/IMG_0826-30.jpg?raw=true">
 </p>
 
-Full sketch provided in `foot_switch_ptt.ino`, with:
+Full sketch provided in `esp-32-s3-foot_switch_ptt.ino`, with:
 - GPIO4 pedal input with internal pull-up
 - F13 raw HID key (0x68), key-down on press, key-up on release
 - 25ms debounce

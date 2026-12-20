@@ -1,5 +1,8 @@
 # ESP32-S3 Foot Switch
 
+This code is meant for a <a href="https://www.amazon.com/s?k=esp32+s3">Generic ESP32-S3 Super Mini</a> and a <a href="https://www.amazon.com/REDGOOSE-Momentary-Switch-250VAC-1NO1NC/dp/B0BVB7PV35/">cheap foot switch.</a> for a total cost of around $10.</ br>
+The foot switch can be soldered to a the board or onto a scrap piece of PCB using a 3.5mm jack and plug.
+
 
 Full sketch provided in `foot_switch_ptt.ino`, with:
 - GPIO4 pedal input with internal pull-up
@@ -9,6 +12,13 @@ Full sketch provided in `foot_switch_ptt.ino`, with:
 - `SWITCH_ACTIVE_LOW` config for normally-open vs normally-closed switches
 - USB device name "Foot Switch PTT"
 
+Arduino IDE settings:
+- Board: ESP32S3 Dev Module
+- Flash Size: 4MB
+- PSRAM: QSPI PSRAM (OPI will boot-loop)
+- USB CDC On Boot: Enabled
+- USB Mode: USB-OTG (TinyUSB)
+
 Test steps:
 1. Set the Arduino IDE options at the top of the sketch, then upload.
 2. Windows should see a new device called **Foot Switch PTT**.
@@ -17,14 +27,11 @@ Test steps:
 
 If the LED is red when the pedal is released and off when pressed, the switch is normally-closed — flip `SWITCH_ACTIVE_LOW` to `false` and re-upload.
 
-
-
-
  Wiring:
     Foot switch plug tip    -> pad "4" (GPIO4)
     Foot switch plug sleeve -> pad "GND"
     Ring (if TRS plug)      -> leave unconnected
 
-  Behaviour:
+Behaviour:
     Pedal pressed  -> F13 key-down, onboard LED red
     Pedal released -> F13 key-up,   onboard LED off

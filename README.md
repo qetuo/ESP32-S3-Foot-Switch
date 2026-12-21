@@ -62,8 +62,8 @@ Incorporating a 3.5mm TRS jack/plug interface along with Kapton tape insulation 
 ```
 **Other Uses**
 ---
-Not only is this intended for use as a foot switch but you can also use it as a hand switch like the Heil Sound HS-2.
-I have used an acorn toy capsule that you would get in a coin turn vending machine. Drill a hole in the top, attach a momentary switch, 2 wire cord, and a TS plug. Total cost is about $2.
+Not only is this intended for use as a foot switch but you can also use it as a hand switch like the Heil Sound HS-2.<br>
+I have used an acorn toy capsule that you would get in a coin turn vending machine. Drill a hole in the top, attach a momentary switch, 2 wire cord, and a TS plug. Total cost is about $2.<br>
 You could also wire up a old microphone.
 
 **Troubleshooting**

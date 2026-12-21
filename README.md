@@ -27,14 +27,14 @@ To prevent keybind conflicts with standard keyboard layouts, the non-standard HI
 
 **Build and installation steps:**
 ---
-1. Download and open `esp32-s3_foot_switch_ptt.ino` in Arduino IDE
-2. Set the above Arduino IDE options at the top of the sketch, Compile, then upload.
-3. Windows should see a new device called `Foot Switch PTT`.
-4. Short `GPIO04` to `GND`; Red LED illuminates when shorted. Serial Monitor at 115200 prints pressed/released.
-5. Wire the pedal (`tip -> 4, sleeve -> GND`), open `f13-pedal-tester.html`, activate the switch to confirm F13 keycode detection.
+1. Hold Boot button and Plug-in USB.
+2. Download and open `esp32-s3_foot_switch_ptt.ino` in Arduino IDE.
+3. Set the above Arduino IDE options at the top of the sketch, Compile, then upload.
+4. Windows should see a new device called `Foot Switch PTT`.
+5. Short `GPIO04` to `GND`; Red LED illuminates when shorted. Serial Monitor at 115200 prints pressed/released.
+6. Wire the pedal (`tip -> 4, sleeve -> GND`), open `f13-pedal-tester.html`, activate the switch to confirm F13 keycode detection.
 
-An inverted LED state during activation indicates inverted logic polarity or improper switch wiring.
-I highly recommend utilizing `f13-pedal-test.html` for diagnostic testing. Its a local webpage that allows you to test the switch without risking unintended keybind triggers on the intended program and cause possable problems. 
+It is highly recommend utilizing `f13-pedal-test.html` for diagnostic testing. Its a local webpage that allows you to test the foot switch without risking unintended keybind triggers on the intended program and cause possible problems. 
 
 **Assembly & Build Tips**
 ---
@@ -60,5 +60,19 @@ Incorporating a 3.5mm TRS jack/plug interface along with Kapton tape insulation 
 - Pedal pressed  -> F13 key-down, onboard LED red
 - Pedal released -> F13 key-up,   onboard LED off 
 ```
+**Other Uses**
+---
+Not only is this intended for use as a foot switch but you can also use it as a hand switch like the Heil Sound HS-2.
+I have used an acorn toy capsule that you would get in a coin turn vending machine. Drill a hole in the top, attach a momentary switch, 2 wire cord, and a TS plug. Total cost is about $2.
+You could also wire up a old microphone.
+
+**Troubleshooting**
+---
+- If your foot pedal comes pre wired with a TS/TRS plug, check with a multimeter on continuity, confirm which is the the plug's tip and sleeve when open/released and closed when pressed. If it's a stereo (TRS) plug, leave the ring unconnected.
+- LED red when released, off when pressed: your switch is normally-closed — flip SWITCH_ACTIVE_LOW to false and re-upload. An inverted LED state during activation indicates inverted logic polarity or improper switch wiring.
+- COM port vanished after upload: normal for this board — hold BOOT, tap RESET, and it comes back for reflashing.
+-  `f13-pedal-test.html` sees F13 my app won't record it: the pedal is fine; that app's bind UI is the limit and might need a different key.
+-  Rapid flicker / extra presses: It could be a few things. Contacts in your switch or plug are dirty and need to be cleaned with DeoxIt or similar contact cleaner. It could also be a long noisy cable, or you may need to tune the debounce in the code.
+
 <br>
 Code was made with the help of AI

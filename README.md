@@ -8,7 +8,7 @@ The system utilizes a <a href="https://www.amazon.com/s?k=esp32+s3">generic ESP3
 ---
 To prevent keybind conflicts with standard keyboard layouts, the non-standard HID usage code of F13 was used.<br>
 
-**Full sketch provided in `esp32_s3-foot_switch_ptt.ino`, with:**
+**esp32-s3_foot_switch_ptt.ino**
 ---
 - GPIO4 pedal input with internal pull-up
 - F13 raw HID keycode (0x68), key-down state on press/close, key-up on release
@@ -17,7 +17,7 @@ To prevent keybind conflicts with standard keyboard layouts, the non-standard HI
 - `SWITCH_ACTIVE_LOW` configuration definition for normally-open (NO) vs normally-closed (NC) topologies
 - USB HID Product String Descriptor set to "Foot Switch PTT"
 
-**Arduino IDE settings:**
+**Arduino IDE settings for S3:**
 ---
 - Board: ESP32S3 Dev Module
 - Flash Size: 4MB
@@ -27,7 +27,7 @@ To prevent keybind conflicts with standard keyboard layouts, the non-standard HI
 
 **Build and installation steps:**
 ---
-1. Download and open `esp32_s3-foot_switch_ptt.ino` in Arduino IDE
+1. Download and open `esp32-s3_foot_switch_ptt.ino` in Arduino IDE
 2. Set the above Arduino IDE options at the top of the sketch, Compile, then upload.
 3. Windows should see a new device called `Foot Switch PTT`.
 4. Short `GPIO04` to `GND`; Red LED illuminates when shorted. Serial Monitor at 115200 prints pressed/released.

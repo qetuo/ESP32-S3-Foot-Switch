@@ -72,7 +72,7 @@ Optional:
 - Project enclosure.
 - Heat Shrink.
 - LED(s).
-- Switch(s).
+- Switch(s)/Button(s).
 
 **Build and installation**
 ---

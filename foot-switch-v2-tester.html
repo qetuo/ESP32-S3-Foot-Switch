@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foot Switch PTT v2 Tester</title>
+<style>
+  body{font-family:system-ui,Segoe UI,Arial,sans-serif;background:#111827;color:#e5e7eb;margin:0;padding:24px}
+  main{max-width:760px;margin:auto}
+  h1{font-size:28px;margin:0 0 8px} p{line-height:1.5;color:#cbd5e1}
+  #pad{border:2px dashed #64748b;border-radius:16px;padding:36px 20px;text-align:center;font-size:24px;font-weight:700;outline:none;cursor:pointer;background:#1f2937;transition:.12s}
+  #pad:focus{border-color:#38bdf8} #pad.down{background:#7f1d1d;border-color:#ef4444}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:16px 0}
+  .card{background:#1f2937;border-radius:12px;padding:14px}.label{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#94a3b8}
+  .value{font-size:22px;font-weight:700;margin-top:4px} .ok{color:#4ade80}.warn{color:#fbbf24}
+  #log{background:#030712;border-radius:12px;padding:14px;min-height:130px;font-family:ui-monospace,Consolas,monospace;font-size:14px;white-space:pre-wrap}
+  button{background:#0369a1;color:white;border:0;border-radius:8px;padding:10px 14px;font-weight:700;cursor:pointer}
+  code{color:#7dd3fc}
+</style>
+</head>
+<body><main>
+<h1>Foot Switch PTT v2 Tester</h1>
+<p>Open this on the Windows PC, click the box, then step on the pedal. It recognizes all three modes: hold-for-<code>F13</code>, tap for <code>Ctrl+Shift+M</code>, and tap for <code>Alt+A</code>. Nothing is sent anywhere.</p>
+<div id="pad" tabindex="0">Click here, then press the pedal</div>
+<div class="grid">
+  <div class="card"><div class="label">Last pedal signal</div><div class="value" id="last">—</div></div>
+  <div class="card"><div class="label">Signals counted</div><div class="value" id="count">0</div></div>
+  <div class="card"><div class="label">Simulated mute (tap modes)</div><div class="value warn" id="mute">Muted</div></div>
+  <div class="card"><div class="label">Last F13 hold</div><div class="value" id="hold">—</div></div>
+</div>
+<button id="reset" type="button">Reset counts</button>
+<h2>Log</h2><div id="log">Waiting…</div>
+</main>
+<script>
+const pad=document.getElementById('pad'),last=document.getElementById('last'),countEl=document.getElementById('count'),
+muteEl=document.getElementById('mute'),holdEl=document.getElementById('hold'),logEl=document.getElementById('log');
+let count=0,muted=true,f13DownAt=null,log=[];
+function stamp(){return new Date().toLocaleTimeString()}
+function addLog(s){log.unshift(stamp()+'  '+s);log=log.slice(0,12);logEl.textContent=log.join('\n')}
+function signal(name){
+  count++;countEl.textContent=count;last.textContent=name;addLog(name+' received');
+}
+function toggleMute(name){
+  signal(name);muted=!muted;
+  muteEl.textContent=muted?'Muted':'Unmuted';
+  muteEl.className='value '+(muted?'warn':'ok');
+  addLog('Simulated mute is now '+(muted?'MUTED':'UNMUTED')+' — board LED should be '+(muted?'off':'red'));
+}
+window.addEventListener('keydown',e=>{
+  const key=e.key.toLowerCase();
+  if(e.key==='F13'){
+    e.preventDefault();if(e.repeat)return;
+    f13DownAt=performance.now();pad.classList.add('down');pad.textContent='F13 DOWN — pedal pressed';signal('F13 down');
+  }else if(e.ctrlKey&&e.shiftKey&&key==='m'){
+    e.preventDefault();if(!e.repeat)toggleMute('Ctrl+Shift+M');
+  }else if(e.altKey&&!e.ctrlKey&&key==='a'){
+    e.preventDefault();if(!e.repeat)toggleMute('Alt+A');
+  }
+});
+window.addEventListener('keyup',e=>{
+  if(e.key!=='F13')return;
+  e.preventDefault();pad.classList.remove('down');pad.textContent='Click here, then press the pedal';
+  if(f13DownAt!==null){holdEl.textContent=((performance.now()-f13DownAt)/1000).toFixed(2)+' s';f13DownAt=null;}
+  addLog('F13 released');
+});
+document.getElementById('reset').onclick=()=>{
+  count=0;muted=true;countEl.textContent='0';last.textContent='—';holdEl.textContent='—';
+  muteEl.textContent='Muted';muteEl.className='value warn';log=[];logEl.textContent='Waiting…';pad.focus();
+};
+pad.focus();
+</script></body></html>

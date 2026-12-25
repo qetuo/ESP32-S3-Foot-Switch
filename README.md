@@ -99,7 +99,7 @@ Incorporating a 3.5mm TRS jack/plug interface along with Kapton tape insulation 
 **Foot Switch Pinout & Terminal Connections**
 ---
 
-v1 & v2
+v1-v5.1 - Foot Switch (TS)
 ```
 - Foot switch plug tip    -> pad "4" (GPIO4)
 - Foot switch plug sleeve -> pad "GND"

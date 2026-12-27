@@ -1,52 +1,5 @@
 /*
-  Foot Switch PTT for Windows
-  Board: ESP32-S3 Super Mini (ESP32-S3FH4R2, e.g. QIQIAZI Amazon listing)
-
-  Wiring:
-    Foot switch plug tip    -> pad "4" (GPIO4)
-    Foot switch plug sleeve -> pad "GND"
-    Ring (if TRS plug)      -> leave unconnected
-
-  Arduino IDE settings:
-    Board:             ESP32S3 Dev Module
-    USB Mode:          USB-OTG (TinyUSB)
-    USB CDC On Boot:   Enabled
-    Flash Size:        4MB (32Mb)
-    PSRAM:             QSPI PSRAM
-
-  Behaviour:
-    Pedal pressed  -> F13 key-down, onboard LED red
-    Pedal released -> F13 key-up,   onboard LED off
-
-  F13 is a real Windows key that normal keyboards don't have,
-  so bind your app's push-to-talk to F13 by stepping on the pedal
-  while its keybind recorder is listening.
-
-  NEW in v1.2 (from v1.1_tot): a pedal already down at plug-in is
-    ignored until it is released and pressed again, so a stuck
-    pedal cannot key the transmitter at boot (matches v3+).
-  NEW in v1.1 (from v1): transmit time-out timer (TOT) + buzzer.
-    F13 hold mode only -- tap mute modes are never timed.
-    Default: warning beeps start 15s before a 120s limit; at the
-    limit F13 is released for you and the pedal must be released
-    before it will key again. Set TOT_SECONDS = 0 to disable.
-    Buzzer on GPIO5. A tiny 2-pin motherboard speaker is
-    usually a PASSIVE magnetic speaker (often 8-16 ohm): do NOT
-    wire it straight to a GPIO, that draws far too much current.
-    Drive it through an NPN transistor (2N2222/BC337): GPIO5
-    -> 1k resistor -> base, emitter -> GND, speaker between
-    5V (or 3V3) and collector, plus a flyback diode (1N4148)
-    across the speaker, stripe toward 5V. A piezo buzzer is
-    high-impedance and can run GPIO5 -> 100 ohm -> piezo -> GND.
-    BUZZER_ACTIVE = false suits passive speaker/piezo (tone);
-    set true only for an active buzzer with built-in oscillator.
-    No buzzer wired? Set BUZZER_ENABLED = false; TOT still works
-    and the LED blinks during warning/lockout.
-
-  RELEASE: Lite edition (from v1.2_tot). F13 hold-to-talk only,
-    with transmit time-out timer + buzzer warning. No mode
-    button, no mute modes, no external LEDs. For operators who
-    just want a pedal. Full edition adds the rest.
+  Foot Switch PTT Lite edition
 */
 
 #include "USB.h"

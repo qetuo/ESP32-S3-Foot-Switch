@@ -6,40 +6,13 @@ Utilizing `HIDkeyboard.io` and the ESP32-S3's USB-OTG (TinyUSB) it emulates the 
 
 **Features**
 ---
-Versions: v1 `esp32-s3_foot_switch_ptt_v1.ino` · v2 `esp32-s3_foot_switch_ptt_v2.ino` ·
-v3 `esp32-s3_foot_switch_ptt_v3.ino` (SP3T selector) ·
-v4 `esp32-s3_foot_switch_ptt_v4.ino` (3 momentary buttons) ·
-v5 `esp32-s3_foot_switch_ptt_v5.ino` (1 button + RGB LED) ·
-v5.1 `esp32-s3_foot_switch_ptt_v5_1.ino` (1 button + 3 labeled LEDs)
+Lite `foot_switch_ptt_lite.ino`  
+F13 Hold-to-Talk/Push-to-Talk only, transmit time-out timer (TOT), buzzer warning. No mode button, no mute modes, no external LEDs. For the operator who just wants a pedal.
 
-| Feature | Versions | Notes |
-|---|---|---|
-| USB product name "Foot Switch PTT" + serial FOOTPTT001 | v1–v5.1 | Windows generic HID name. |
-| Pedal debounce (25 ms) | v1–v5.1 | Buttons/selector debounced too (25 ms buttons, 50 ms selector). |
-| Normally-open / normally-closed pedal toggle | v1–v5.1 | `SWITCH_ACTIVE_LOW` one-line change. |
-| Serial debug output (115200) | v1–v5.1 | Press/release and mode-change messages. |
-| Compile-time USB-mode check | v1–v5.1 | Errors clearly if Arduino USB Mode is not USB-OTG (TinyUSB). |
-| Hold pedal = F13 down (push-to-talk) | v1–v5.1 | Core. Pedal on GPIO4, tip to GPIO4, sleeve to GND. |
-| Onboard RGB LED: red while pressed/unmuted | v1–v5.1 | GPIO48. In tap modes red = believed unmuted (sketch cannot read the app's real mute state). |
-| Mode chosen by editing one line + re-upload | v2 | `MODE` constant. v1 is F13-only; v3+ select in hardware/software. |
-| Tap pedal = Ctrl+Shift+M mute toggle | v2–v5.1 | Teams/Discord default. Acts on pedal release. |
-| Tap pedal = Alt+A mute toggle | v2–v5.1 | Zoom default. Acts on pedal release. |
-| 2s pedal hold resyncs believed-mute LED | v2–v5.1 | Tap modes only; flips LED without sending anything. Each tap mode remembers its own believed state (RAM only). |
-| SP3T on/on/on selector switch | v3 | Common to GND, throws to GPIO5/6/7. Live switching, debounced; no selector wired defaults to Hold F13. |
-| Mode change mid-press safety | v3–v5.1 | Releases all keys and swallows that pedal press; F13 cannot stick. |
-| Onboard LED mode color (blue/purple/amber) | v3–v5.1 | v3/v4/v5/v5.1 flash on change; v4+ also dim idle color. |
-| Three momentary mode buttons | v4 | One button per mode on GPIO5/6/7 to GND. Two at once = fumble, ignored. |
-| Mode saved to NVS flash, restored at boot | v4, v5, v5.1 | Survives power loss. First run defaults to Hold F13. One write per change, wear-leveled. |
-| External RGB LED mirroring mode/state | v5 | Common-cathode on GPIO6/7/8 via 330Ω; common-anode flag included. |
-| Single mode button, short press cycles | v5, v5.1 | GPIO5. F13 → Ctrl+Shift+M → Alt+A → … |
-| Single button long press (1s) = back to Hold F13 | v5, v5.1 | "Get home without counting." |
-| Three separate labeled LEDs | v5.1 | GPIO6 F13 / GPIO7 Teams-Discord / GPIO8 Zoom via 330Ω. Dim idle, bright on flash/active. |
+Full `foot_switch_ptt_v2.ino`
+Everything: three modes, one mode button, mode saved to flash, TOT + buzzer, external LEDs. Short press cycles F13 -> Ctrl+Shift+M -> Alt+A; 1s long press jumps back to Hold F13. Tap modes toggle mute on pedal release; a 2s pedal hold in a tap mode resyncs the believed-mute LED and sends nothing.
 
-**Shared wiring / settings (all versions)**
-
-- Pedal tip → GPIO4, sleeve → GND, ring unconnected. No resistors needed for pedal/buttons/selector (internal pull-ups).
-- Arduino IDE: ESP32S3 Dev Module, USB Mode USB-OTG (TinyUSB), USB CDC On Boot Enabled, Flash 4MB, PSRAM QSPI (not OPI).
-- Avoided GPIO19/20 (USB) and strapping pins 0/3/45/46 for inputs.
+Both: A pedal already down at plug-in is ignored until it is released and pressed again, so a stuck pedal cannot key at boot. TOT applies to F13 hold mode only, never to the tap mute modes.
 
 **Supported Apps under Windows**
 ---
@@ -53,33 +26,38 @@ v5.1 `esp32-s3_foot_switch_ptt_v5_1.ino` (1 button + 3 labeled LEDs)
 | TeamSpeak | Keybind to F13 | Enable/Disable Mute |
 | Zoom | Alt+A | Enable/Disable Mute |
 
-**Hardware**
+**Hardware/Tools**
 ---
-
 Required
-- ESP32-S3 SuperMini (Other hardware, but not tested: ESP32-S2, P4 & S31)
+- ESP32-S3 SuperMini (Other hardware, but not tested: ESP32-S2, P4 & S31).
 - Normally open, momentary foot switch.
-- Soldering Iron
-- Solder
+- Soldering Iron.
+- Solder.
 - USB Data Cable.
+
 
 Optional:
 - Breadboard/Perfboard/Stripboard.
 - Two wire cable (Foot switch may come short).
-- 3.5 mm mono/stareo (TS/TRS) Plug.
+- 3.5 mm mono/stereo (TS/TRS) Plug.
 - Stereo (TRS) jack.
 - Kapton tape.
 - Project enclosure.
 - Heat Shrink.
+- Momentary Button.
 - LED(s).
-- Switch(s)/Button(s).
+- Resistors (47, 330, 470 ohm).
+- PC Motherboard Buzzer or Piezo.
+- NPN (2N2222 / BC337).
+- 1N4148 Diode.
+
 
 **Build and installation**
 ---
 
 1. Hold `Boot` button on the ESP32, plug in USB cable, release button.
-2. Download and open `foot_switch_ptt_v(x).ino` in Arduino IDE. It will ask to create a folder and move the sketch, Click OK
-3. Set Arduino IDE options: ESP32S3 Dev Module, USB-OTG (TinyUSB), USB CDC On Boot Enabled, Flash 4MB, PSRAM QSPI.
+2. Download and open `foot_switch_ptt_(x).ino` in Arduino IDE. It will ask to create a folder and move the sketch, Click OK
+3. Set Arduino IDE options: ESP32S3 Dev Module, USB-OTG (TinyUSB), USB CDC On Boot Enabled, Flash 4MB, QSPI PSRAM, 115200. (The sketch refuses to compile if USB Mode is wrong.)
 4. Compile to check for errors.
 5. Click Upload. Once Done, Windows should see a new device called `Foot Switch PTT`.
 6. Short `GPIO04` to `GND`; Red LED illuminates when shorted. Serial Monitor at 115200 prints pressed/released.
@@ -96,48 +74,101 @@ Incorporating a 3.5mm TRS jack/plug interface along with Kapton tape insulation 
 <img alt="ESP32 on PCB" src="https://github.com/qetuo/ESP32-S3-Foot-Switch/blob/main/Photo/IMG_0826-30.jpg?raw=true">
 </p>
 
+
+
 **Foot Switch Pinout & Terminal Connections**
 ---
 
-v1-v5.1 - Foot Switch (TS)
+***All Versions - Foot Switch (TS)***
+```                          
+  Pedal plug TIP ------------------------------ GPIO4
+  Pedal plug SLEEVE --------------------------- GND
+  Pedal plug RING (if TRS) ---- leave unconnected
+  No resistor: sketch uses internal pull-up.
+
 ```
-- Foot switch plug tip    -> pad "4" (GPIO4)
-- Foot switch plug sleeve -> pad "GND"
-- Ring (if TRS plug)      -> leave unconnected 
+***Full - Mode button*** 
+Function:  Short press cycles modes, 1s long press = Hold F13.
+```
+ Button -------------- GPIO5 ---- GND
+``` 
+Normally-open momentary, internal pull-up, no resistor. 4-pin tact switch: opposite pins are joined inside. GPIO to one side, GND to the other. Rotate 90 degrees if it reads always-on or never-on.
+
+
+
+***Full - Three labeled LEDs (default, recommended)***
+```
+  GPIO6 ----[100 ohm]---->|---- GND   LED "F13" (blue)
+  GPIO7 ----[150 ohm]---->|---- GND   LED "Teams/Discord" (green)
+  GPIO8 ----[330 ohm]---->|---- GND   LED "Zoom" (amber)
+  ( Anode long leg + ) ------( Cathode short leg - )
+```
+Current mode dim at idle, bright flash on change, full bright while pedal down / believed unmuted.
+Other colors are fine; blue/green/white want the lower resistor values above, red/amber suit 330 ohm. 
+
+***Full - Common Cathode LED***
+```
+  External RGB LED (common cathode):
+  GPIO6 ----[100 ohm]---- RED leg   \
+  GPIO7 ----[150 ohm]---- GREEN leg  >-- RGB LED
+  GPIO8 ----[100 ohm]---- BLUE leg  /
+  GND ------------------- COMMON leg
+  Common-anode: COMMON to 3V3, 
+```
+To use this, you need to set two flags in your sketch to `true` 
+```
+LED_STYLE_RGB = true
+LED_COMMON_ANODE = true.
+```
+Never wire an LED straight to a GPIO without a resistor. The onboard RGB LED mirrors mode/state either way, so external LEDs are optional.
+
+
+***Time out Timer Buzzer, Passive Speaker 12 ohm mini speaker (magnetic, needs transistor)***
+
+```
+                          5V (board pin)
+                           |
+                        [47 ohm]   1/2W preferred; limits
+                           |       a 12 ohm speaker to ~80mA
+                           +---------+
+                           |         |
+                        [speaker]  [1N4148 diode]
+                           |       stripe ^ toward 5V
+                           +---------+
+                           |
+  Buzzer GPIO --[470]-- base
+                         \  NPN (2N2222 / BC337)
+                          collector (to speaker, above)
+                          emitter
+                           |
+                           GND
 ```
 
-v3 - SP3T Switch
-```
-- SP3T selector common      -> pad "GND"
-- SP3T throw 1              -> pad "5" (GPIO5)  = Hold F13
-- SP3T throw 2              -> pad "6" (GPIO6)  = Tap Ctrl+Shift+M
-- SP3T throw 3              -> pad "7" (GPIO7)  = Tap Alt+A
-```
 
-v4 - 3 Button's
+***BUZZER, PIEZO (high impedance, direct drive)***
 ```
-- Button 1 Hold F13         -> pad "5" (GPIO5) and GND
-- Button 2 Tap Ctrl+Shift+M -> pad "6" (GPIO6) and GND
-- Button 3 Tap Alt+A        -> pad "7" (GPIO7) and GND
+  Buzzer GPIO ----[100 ohm]----( piezo )---- GND
+                                + if marked
 ```
+Its Preferred to use a 2N2222 / BC337; BC547 or 2N3904 can work in a pinch.
+Use the 5V pin, not 3V3 -- the 3V3 rail powers the ESP32 itself, so speaker current pulses are at risk browning out the chip.
+How to tell speakers apart by resistance: a few ohms = magnetic speaker, open/very high = piezo.
+Code: `BUZZER_ACTIVE = false` for passive speaker/piezo (tone at 2kHz); `true` only for an active buzzer with a built-in oscillator. No buzzer wired? Set `BUZZER_ENABLED = false`; TOT still works and the LED blinks during warning/lockout.
 
-v5 - One mode button/Common Cathode LED
-```
-- Mode button     -> GPIO5 and GND (normally-open momentary)
-- External RGB LED (common cathode):
-    - Red leg     -> 330 ohm resistor -> GPIO6
-    - Green leg   -> 330 ohm resistor -> GPIO7
-    - Blue leg    -> 330 ohm resistor -> GPIO8
-    - Common leg  -> GND
-```
 
-V5.1 - One mode button/ 3 LED's
-```
-- LED 1 "F13"            -> 330 ohm resistor -> GPIO6
-- LED 2 "Teams/Discord"  -> 330 ohm resistor -> GPIO7
-- LED 3 "Zoom"           -> 330 ohm resistor -> GPIO8
-- All LED cathodes (short leg / flat side)   -> GND.
-```
+**Sketch Settings -  (Top of Sketch)**
+---
+| Setting | Flag | Description |
+|---|---|---|
+| `TOT_SECONDS`| `120` | Time-out limit. 0 disables TOT.
+| `TOT_WARN_SECONDS` | `15` | Warning beeps start this early.
+| `BUZZER_ENABLED` | `true` | `false` = silent, LED blink only.
+| `BUZZER_ACTIVE` | `false` | `true` only for active buzzer.
+| `SWITCH_ACTIVE_LOW` | `true` | `false` for normally-closed pedal.
+| `LED_STYLE_RGB` | `false` | Full only; `true` = one RGB LED.
+| `LED_COMMON_ANODE` | `false` | Full RGB only.
+
+At the TOT limit, F13 is released for you and the pedal must be released before it will key again. If buzzer, warning beeps every 5s, then every 1s in the last 5s, with LED blink.
 
 **Other then a Foot Switch**
 ---
@@ -153,6 +184,7 @@ You could also wire up a old microphone.
 - `foot-switch-v2-tester.html` sees F13 my app won't record it: The pedal is fine; that app's bind UI is the limit and might need a different key.
 - Rapid flicker / Extra presses: It could be a few things. Contacts in your switch or plug are dirty and need to be cleaned with DeoxIt or similar contact cleaner. It could also be a long noisy cable, or you may need to tune the debounce in the code.
 - I am using another board other than a S3 Super Mini. If you using a S2/S3/P4/S31: Use the USB port wired to the chip's native USB (some boards have two ports, one is just a serial bridge), and the onboard RGB LED pin varies by board, so `RGB_BUILTIN` may point elsewhere or the board may not have one. The external LEDs and buttons on GPIO4–8 carry over; just check those pads exist and aren't claimed by something onboard. Flash/PSRAM IDE settings also follow the specific board, not the 4MB/QSPI values.
+- Device manager doent see "Foot Switch PTT": Windows may show a generic HID name instead of "Foot Switch PTT"; that is cosmetic.
 - Can I use a ESP32-(WROOM-32 C3, C5, C6, H2)? — No. They have a built-in USB port, but it only handles serial console/flashing and JTAG debugging, so the HID keyboard class doesn't even compile for them. These could do the same job over Bluetooth LE HID instead, Have a look at <a href="https://github.com/csharp2a/esp32-bluetooth-foot-switch/tree/main">csharp2a's repo</a> for a Bluetooth version.
 
 <br>

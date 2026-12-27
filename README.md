@@ -6,10 +6,10 @@ Utilizing `HIDkeyboard.io` and the ESP32-S3's USB-OTG (TinyUSB) it emulates the 
 
 **Features**
 ---
-Lite `foot_switch_ptt_lite.ino`  
+Lite - `foot_switch_ptt_lite.ino`  
 F13 Hold-to-Talk/Push-to-Talk only, transmit time-out timer (TOT), buzzer warning. No mode button, no mute modes, no external LEDs. For the operator who just wants a pedal.
 
-Full `foot_switch_ptt_v2.ino`
+Full - `foot_switch_ptt_v2.ino`
 Everything: three modes, one mode button, mode saved to flash, TOT + buzzer, external LEDs. Short press cycles F13 -> Ctrl+Shift+M -> Alt+A; 1s long press jumps back to Hold F13. Tap modes toggle mute on pedal release; a 2s pedal hold in a tap mode resyncs the believed-mute LED and sends nothing.
 
 Both: A pedal already down at plug-in is ignored until it is released and pressed again, so a stuck pedal cannot key at boot. TOT applies to F13 hold mode only, never to the tap mute modes.

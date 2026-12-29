@@ -3,69 +3,162 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Foot Switch PTT v2 Tester</title>
+<title>Foot Switch PTT Tester — Lite &amp; Full Display</title>
 <style>
-  body{font-family:system-ui,Segoe UI,Arial,sans-serif;background:#111827;color:#e5e7eb;margin:0;padding:24px}
-  main{max-width:760px;margin:auto}
-  h1{font-size:28px;margin:0 0 8px} p{line-height:1.5;color:#cbd5e1}
-  #pad{border:2px dashed #64748b;border-radius:16px;padding:36px 20px;text-align:center;font-size:24px;font-weight:700;outline:none;cursor:pointer;background:#1f2937;transition:.12s}
-  #pad:focus{border-color:#38bdf8} #pad.down{background:#7f1d1d;border-color:#ef4444}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:16px 0}
-  .card{background:#1f2937;border-radius:12px;padding:14px}.label{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#94a3b8}
-  .value{font-size:22px;font-weight:700;margin-top:4px} .ok{color:#4ade80}.warn{color:#fbbf24}
-  #log{background:#030712;border-radius:12px;padding:14px;min-height:130px;font-family:ui-monospace,Consolas,monospace;font-size:14px;white-space:pre-wrap}
-  button{background:#0369a1;color:white;border:0;border-radius:8px;padding:10px 14px;font-weight:700;cursor:pointer}
-  code{color:#7dd3fc}
+  body{font-family:system-ui,Segoe UI,Arial,sans-serif;background:#ffffff;color:#111111;margin:24px;line-height:1.45}
+  main{max-width:820px;margin:0 auto}
+  h1{font-size:28px;margin:0 0 8px}
+  code{background:#eeeeee;color:#111111;padding:1px 5px;border-radius:4px}
+  #pad{border:4px solid #111111;border-radius:14px;background:#f2f2f2;color:#111111;
+       min-height:170px;display:flex;align-items:center;justify-content:center;text-align:center;
+       font-size:34px;font-weight:700;padding:20px;cursor:pointer}
+  #pad.down{background:#b00020;color:#ffffff;border-color:#111111}
+  #pad.tap{background:#005a9c;color:#ffffff}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:16px 0}
+  .card{border:2px solid #111111;border-radius:10px;padding:12px;background:#ffffff}
+  .label{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+  .value{font-size:26px;font-weight:700;margin-top:4px}
+  #log{border:2px solid #111111;border-radius:10px;background:#ffffff;color:#111111;padding:14px;
+       min-height:150px;font-family:ui-monospace,Consolas,monospace;font-size:14px;white-space:pre-wrap}
+  button{font-size:16px;padding:8px 14px;border:2px solid #111111;border-radius:8px;background:#ffffff;color:#111111;cursor:pointer}
+  .note{border-left:6px solid #111111;padding-left:12px}
 </style>
 </head>
-<body><main>
-<h1>Foot Switch PTT v2 Tester</h1>
-<p>Open this on the Windows PC, click the box, then step on the pedal. It recognizes all three modes: hold-for-<code>F13</code>, tap for <code>Ctrl+Shift+M</code>, and tap for <code>Alt+A</code>. Nothing is sent anywhere.</p>
-<div id="pad" tabindex="0">Click here, then press the pedal</div>
-<div class="grid">
-  <div class="card"><div class="label">Last pedal signal</div><div class="value" id="last">—</div></div>
-  <div class="card"><div class="label">Signals counted</div><div class="value" id="count">0</div></div>
-  <div class="card"><div class="label">Simulated mute (tap modes)</div><div class="value warn" id="mute">Muted</div></div>
-  <div class="card"><div class="label">Last F13 hold</div><div class="value" id="hold">—</div></div>
+<body>
+<main>
+<h1>Foot Switch PTT Tester</h1>
+<p>For the current <strong>Lite</strong> and <strong>Full Display</strong> editions. Click the big box once so this page has focus, then step on the pedal. Nothing is sent anywhere — this page only listens for keys on this computer.</p>
+<p>Recognizes hold-to-talk keys <code>F13</code>–<code>F24</code> and <code>Space</code>, plus the tap modes <code>Ctrl+Shift+M</code> and <code>Alt+A</code>.</p>
+
+<div id="pad" tabindex="0">Ready — press the pedal</div>
+
+<div class="cards">
+  <div class="card"><div class="label">Signals seen</div><div class="value" id="count">0</div></div>
+  <div class="card"><div class="label">Last hold</div><div class="value" id="hold">—</div></div>
+  <div class="card"><div class="label">Simulated mute</div><div class="value" id="mute">Muted</div></div>
+  <div class="card"><div class="label">Last key</div><div class="value" id="lastkey">—</div></div>
 </div>
-<button id="reset" type="button">Reset counts</button>
-<h2>Log</h2><div id="log">Waiting…</div>
+
+<p><button id="reset" type="button">Reset counters</button></p>
+
+<h2>What good looks like</h2>
+<ul>
+  <li><strong>Hold mode:</strong> the box turns red and names the key for exactly as long as the pedal is down, then shows how long you held it. With a short TOT set, it should release on its own at the TOT limit even while your foot stays down.</li>
+  <li><strong>Tap modes:</strong> each pedal tap flips the simulated mute once. A 2-second hold in a tap mode sends nothing here — that hold only resyncs the board's believed-mute state.</li>
+  <li><strong>Space:</strong> if Key = Space, this page catches it so the page won't scroll. In a normal app, Space will type/scroll in the focused window — that's expected for Space; F13 does nothing in normal apps.</li>
+  <li><strong>Radio / Rig PTT mode:</strong> this page should stay quiet — that mode sends no key to the computer. Check it with a multimeter on continuity across the jack, or by watching the radio key.</li>
+  <li><strong>Boot-held check:</strong> plug in with the pedal already down — nothing should register here until you release and press again.</li>
+</ul>
+
+<p class="note">If this page sees the key but your app won't record it as a bind, the pedal is fine — that app's bind UI is the limit, and a different key (F13–F24) may work.</p>
+
+<h2>Event log</h2>
+<div id="log">Waiting for the first pedal press…</div>
 </main>
+
 <script>
-const pad=document.getElementById('pad'),last=document.getElementById('last'),countEl=document.getElementById('count'),
-muteEl=document.getElementById('mute'),holdEl=document.getElementById('hold'),logEl=document.getElementById('log');
-let count=0,muted=true,f13DownAt=null,log=[];
-function stamp(){return new Date().toLocaleTimeString()}
-function addLog(s){log.unshift(stamp()+'  '+s);log=log.slice(0,12);logEl.textContent=log.join('\n')}
-function signal(name){
-  count++;countEl.textContent=count;last.textContent=name;addLog(name+' received');
+const pad = document.getElementById('pad');
+const countEl = document.getElementById('count');
+const holdEl = document.getElementById('hold');
+const muteEl = document.getElementById('mute');
+const lastKeyEl = document.getElementById('lastkey');
+const logEl = document.getElementById('log');
+
+let count = 0;
+let muted = true;
+let downAt = null;
+let downKey = null;
+let logLines = [];
+
+function stamp() {
+  return new Date().toLocaleTimeString([], {hour12:false});
 }
-function toggleMute(name){
-  signal(name);muted=!muted;
-  muteEl.textContent=muted?'Muted':'Unmuted';
-  muteEl.className='value '+(muted?'warn':'ok');
-  addLog('Simulated mute is now '+(muted?'MUTED':'UNMUTED')+' — board LED should be '+(muted?'off':'red'));
+function addLog(text) {
+  logLines.unshift(stamp() + '  ' + text);
+  logLines = logLines.slice(0, 30);
+  logEl.textContent = logLines.join('\n');
 }
-window.addEventListener('keydown',e=>{
-  const key=e.key.toLowerCase();
-  if(e.key==='F13'){
-    e.preventDefault();if(e.repeat)return;
-    f13DownAt=performance.now();pad.classList.add('down');pad.textContent='F13 DOWN — pedal pressed';signal('F13 down');
-  }else if(e.ctrlKey&&e.shiftKey&&key==='m'){
-    e.preventDefault();if(!e.repeat)toggleMute('Ctrl+Shift+M');
-  }else if(e.altKey&&!e.ctrlKey&&key==='a'){
-    e.preventDefault();if(!e.repeat)toggleMute('Alt+A');
+function signal(label) {
+  count += 1;
+  countEl.textContent = count;
+  lastKeyEl.textContent = label;
+}
+function toggleMute(label) {
+  muted = !muted;
+  muteEl.textContent = muted ? 'Muted' : 'Unmuted';
+  signal(label);
+  pad.classList.remove('down');
+  pad.classList.add('tap');
+  pad.textContent = label + ' — now ' + (muted ? 'MUTED' : 'UNMUTED');
+  addLog(label + ' tap → simulated ' + (muted ? 'mute' : 'unmute'));
+  setTimeout(() => {
+    if (downKey === null) {
+      pad.classList.remove('tap');
+      pad.textContent = 'Ready — press the pedal';
+    }
+  }, 900);
+}
+function isHoldKey(e) {
+  return /^F(1[3-9]|2[0-4])$/.test(e.key) || e.key === ' ';
+}
+function holdLabel(e) {
+  return e.key === ' ' ? 'Space' : e.key;
+}
+
+window.addEventListener('keydown', e => {
+  const key = (e.key || '').toLowerCase();
+  if (e.ctrlKey && e.shiftKey && key === 'm') {
+    e.preventDefault();
+    if (!e.repeat) toggleMute('Ctrl+Shift+M');
+    return;
   }
+  if (e.altKey && !e.ctrlKey && key === 'a') {
+    e.preventDefault();
+    if (!e.repeat) toggleMute('Alt+A');
+    return;
+  }
+  if (!isHoldKey(e)) return;
+  e.preventDefault();
+  if (e.repeat || downKey !== null) return;
+  downKey = holdLabel(e);
+  downAt = performance.now();
+  signal(downKey);
+  pad.classList.remove('tap');
+  pad.classList.add('down');
+  pad.textContent = downKey + ' DOWN — pedal pressed';
+  addLog(downKey + ' down');
 });
-window.addEventListener('keyup',e=>{
-  if(e.key!=='F13')return;
-  e.preventDefault();pad.classList.remove('down');pad.textContent='Click here, then press the pedal';
-  if(f13DownAt!==null){holdEl.textContent=((performance.now()-f13DownAt)/1000).toFixed(2)+' s';f13DownAt=null;}
-  addLog('F13 released');
+
+window.addEventListener('keyup', e => {
+  if (!isHoldKey(e)) return;
+  e.preventDefault();
+  if (downKey !== holdLabel(e) || downAt === null) return;
+  const secs = (performance.now() - downAt) / 1000;
+  holdEl.textContent = secs.toFixed(2) + ' s';
+  addLog(downKey + ' released after ' + secs.toFixed(2) + ' s');
+  downKey = null;
+  downAt = null;
+  pad.classList.remove('down');
+  pad.textContent = 'Ready — press the pedal';
 });
-document.getElementById('reset').onclick=()=>{
-  count=0;muted=true;countEl.textContent='0';last.textContent='—';holdEl.textContent='—';
-  muteEl.textContent='Muted';muteEl.className='value warn';log=[];logEl.textContent='Waiting…';pad.focus();
-};
-pad.focus();
-</script></body></html>
+
+document.getElementById('reset').addEventListener('click', () => {
+  count = 0;
+  muted = true;
+  downKey = null;
+  downAt = null;
+  logLines = [];
+  countEl.textContent = '0';
+  holdEl.textContent = '—';
+  muteEl.textContent = 'Muted';
+  lastKeyEl.textContent = '—';
+  pad.classList.remove('down', 'tap');
+  pad.textContent = 'Ready — press the pedal';
+  logEl.textContent = 'Waiting for the first pedal press…';
+  pad.focus();
+});
+
+pad.addEventListener('click', () => pad.focus());
+</script>
+</body>
+</html>

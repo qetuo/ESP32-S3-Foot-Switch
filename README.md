@@ -219,7 +219,7 @@ You could also wire up a old microphone.
 - I am using another board other than a S3 Super Mini. If you using a S2/S3/P4/S31: Use the USB port wired to the chip's native USB (some boards have two ports, one is just a serial bridge), and the onboard RGB LED pin varies by board, so `RGB_BUILTIN` may point elsewhere or the board may not have one. The pedal/buzzer/encoder/display pins carry over; just check those pads exist and aren't claimed by something onboard. Flash/PSRAM IDE settings also follow the specific board, not the 4MB/QSPI values.
 - Device manager doent see "Foot Switch PTT": Windows may show a generic HID name instead of "Foot Switch PTT"; that is cosmetic.
 - The serial console prints "SSD1306 not found at 0x3C or 0x3D": If that message prints, the code is running fine and it's wiring, power, wrong module type, or isnt functioning.
-- Can I use a ESP32-(WROOM-32 C3, C5, C6, H2)? — No. They have a built-in USB port, but it only handles serial console/flashing and JTAG debugging, so the HID keyboard class doesn't even compile for them.
+- Can I use a ESP32-(WROOM-32 C3, C5, C6, H2)? — No. They have a built-in USB port, but it only handles serial console/flashing and JTAG debugging, so the HID keyboard class doesn't even compile for them. These could do the same job over Bluetooth LE HID instead, Have a look at <a href="https://github.com/csharp2a/esp32-bluetooth-foot-switch/tree/main">csharp2a's repo</a> for a Bluetooth version.
 <br>
 CC BY-NC-SA<br>
 Code was made with the help of AI
